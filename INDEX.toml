@@ -1,0 +1,6 @@
+schema = 1
+
+# Add immutable package entries via:
+#   densh-trainer publish <package-dir> --registry . --key <author.pub>
+# Then sign this file with the registry maintainer key:
+#   minisign -Sm INDEX.toml -s <registry.key>
