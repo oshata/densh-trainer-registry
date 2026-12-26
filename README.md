@@ -22,9 +22,10 @@ This directory is a drop-in starter layout for a git-backed **Densh Trainer** re
 
 ## Publishing a trainer (author workflow)
 
-1. Generate your author signing keypair once (keep `~/.minisign/author.key` offline):
+1. Generate your Ed25519 author signing keypair once (keep `~/.minisign/author.key` offline;
+   pass `-E` on `minisign 2.x` so it generates an Ed25519 `RW...` key rather than SLH-DSA):
    ```sh
-   minisign -G -p ~/.minisign/author.pub -s ~/.minisign/author.key
+   minisign -G -E -p ~/.minisign/author.pub -s ~/.minisign/author.key
    ```
 2. Stage the validated package into your clone of the registry and update `INDEX.toml`:
    ```sh
@@ -68,6 +69,6 @@ DENSH_TRAINER_SIGN_KEY=/path/to/release.key ./dist/build-release.sh
 Users verify a downloaded tarball offline before extracting:
 
 ```sh
-densh-trainer package verify-file densh-trainer-0.1.4-x86_64-linux.tar.gz \
+densh-trainer package verify-file densh-trainer-0.1.5-x86_64-linux.tar.gz \
   --key release.pub
 ```

@@ -16,7 +16,7 @@ jobs:
 
       - name: Install densh-trainer release binary
         env:
-          DENSH_VERSION: "0.1.4"
+          DENSH_VERSION: "0.1.5"
         run: |
           curl -fsSL "https://github.com/oshata/Densh-trainer/releases/download/v${DENSH_VERSION}/densh-trainer-${DENSH_VERSION}-x86_64-linux.tar.gz" -o dt.tar.gz
           tar xzf dt.tar.gz
