@@ -69,6 +69,6 @@ DENSH_TRAINER_SIGN_KEY=/path/to/release.key ./dist/build-release.sh
 Users verify a downloaded tarball offline before extracting:
 
 ```sh
-densh-trainer package verify-file densh-trainer-0.1.5-x86_64-linux.tar.gz \
+densh-trainer package verify-file densh-trainer-0.1.6-x86_64-linux.tar.gz \
   --key release.pub
 ```
