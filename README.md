@@ -47,6 +47,20 @@ This directory is a drop-in starter layout for a git-backed **Densh Trainer** re
    minisign -Sm INDEX.toml -s ~/.minisign/registry.key
    ```
 
+## One-command first-party signing helper
+
+Maintainers publishing the bundled first-party trainers can run the interactive helper
+[`dist/sign-registry.sh`](../sign-registry.sh) from the Densh Trainer repo:
+
+```sh
+./dist/sign-registry.sh /path/to/densh-trainer-registry
+```
+
+It generates Ed25519 keys via `minisign -G -E` only when `~/.minisign/{author,registry}.key`
+do not yet exist (prompting interactively for your passphrases), stages every bundled trainer
+with `densh-trainer publish`, signs each `MANIFEST` → `SIGNATURE` and `INDEX.toml` →
+`INDEX.toml.minisig`, and verifies every package with `densh-trainer package verify`.
+
 ## Installing from this registry (player workflow)
 
 ```sh
@@ -69,6 +83,6 @@ DENSH_TRAINER_SIGN_KEY=/path/to/release.key ./dist/build-release.sh
 Users verify a downloaded tarball offline before extracting:
 
 ```sh
-densh-trainer package verify-file densh-trainer-0.1.6-x86_64-linux.tar.gz \
+densh-trainer package verify-file densh-trainer-0.1.7-x86_64-linux.tar.gz \
   --key release.pub
 ```
